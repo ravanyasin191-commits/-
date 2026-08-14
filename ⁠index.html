@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>بۆ تاقانەی دڵم...</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #000;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        #space {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #31005f 0%, #1a0032 40%, #000000 100%);
+        }
+
+        .stars {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            background-image: 
+                radial-gradient(white, rgba(255, 255, 255, .2) 2px, transparent 3px),
+                radial-gradient(white, rgba(255, 255, 255, .15) 1px, transparent 2px);
+            background-size: 550px 550px, 350px 350px;
+            animation: starMove 120s linear infinite;
+        }
+
+        @keyframes starMove {
+            from { transform: translateY(0); }
+            to { transform: translateY(550px); }
+        }
+
+        #planet {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotateX(75deg);
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle at 30% 30%, #8b3eff 0%, #400099 50%, #000020 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 40px #7000d3, inset 0 0 80px #400099;
+            z-index: 10;
+        }
+
+        #header-text {
+            position: absolute;
+            top: 8%;
+            width: 100%;
+            text-align: center;
+            color: #d0a0ff;
+            font-size: 1.5em;
+            text-shadow: 0 0 10px #fff, 0 0 20px #8b3eff;
+            z-index: 20;
+            padding: 0 10px;
+            box-sizing: border-box;
+        }
+
+        #hearts-container {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 50%;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -30px;
+            width: 18px;
+            height: 18px;
+            background-color: #ff80bf;
+            clip-path: path('M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.859 6.83-5.859 1.975 0 3.849.935 5.17 2.357 1.321-1.422 3.195-2.357 5.17-2.357 3.762 0 6.83 2.068 6.83 5.859 0 4.105-5.47 8.863-11 14.402z');
+            opacity: 0.8;
+            animation: floatUp 6s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.5); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-400px) scale(1.2); opacity: 0; }
+        }
+
+        #message-box {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 85%;
+            max-width: 340px;
+            max-height: 75vh;
+            overflow-y: auto;
+            background-color: rgba(30, 0, 60, 0.85);
+            border: 1.5px solid #8b3eff;
+            border-radius: 20px;
+            padding: 20px 15px;
+            color: #eae0ff;
+            text-align: center;
+            z-index: 30;
+            box-shadow: 0 0 25px rgba(139, 62, 255, 0.6);
+            font-size: 0.95em;
+            line-height: 1.6;
+            box-sizing: border-box;
+        }
+
+        #close-btn {
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            color: #ff80bf;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.3em;
+            background: none;
+            border: none;
+        }
+
+        #pause-icon {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            width: 35px;
+            height: 35px;
+            border: 2px solid rgba(139, 62, 255, 0.8);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 40;
+            background: rgba(0,0,0,0.4);
+        }
+        
+        #pause-icon div {
+            width: 10px;
+            height: 10px;
+            background-color: rgba(139, 62, 255, 0.9);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="space">
+        <div class="stars"></div>
+    </div>
+
+    <div id="header-text">
+        بۆ تاقانەی دڵم...<br>
+        <span style="font-size: 0.8em; color: #ff99cc;">زۆرم خۆشدەوێیت 💜</span>
+    </div>
+
+    <div id="planet"></div>
+
+    <div id="message-box">
+        <button id="close-btn">×</button>
+        <div style="font-weight: bold; font-size: 1.1em; margin-bottom: 10px; color: #ff99cc;">بۆ تاقانەی دڵم... 🤍</div>
+        لەسەر ئەستێرەکان 🌌، چاوەکانی تۆ ✨ تاکە شوێنە کە ڕۆحم تێیدا ئارام دەگرێت 🤍.<br><br>
+        هەموو چرکەیەک لەگەڵتدام ⏳، وەک گەشتێکە بەناو جوانترین گەستێرەکاندا 🚀، هەر بزەیەکی تۆ 🤩 وەک ڕووناكی ئەستێرەیەک تاریکییەکانی ژیانم ڕووناك دەکاتەوە 🌸.<br><br>
+        تۆ تەنها بەشێکی لە ژیانم 🧩، بەڵکو تۆ تەواوی گەردوونەکەمی! 🌍💞
+    </div>
+
+    <div id="hearts-container"></div>
+
+    <div id="pause-icon">
+        <div></div>
+    </div>
+
+    <script>
+        const heartsContainer = document.getElementById('hearts-container');
+        const colors = ['#ff80bf', '#ff99cc', '#ff66b2'];
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+            heart.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            heartsContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        setInterval(createHeart, 350);
+
+        document.getElementById('close-btn').addEventListener('click', () => {
+            document.getElementById('message-box').style.display = 'none';
+        });
+        
+        let isPaused = false;
+        const pauseIcon = document.getElementById('pause-icon');
+        const elementsToPause = [document.querySelector('.stars'), document.getElementById('planet'), heartsContainer];
+        
+        pauseIcon.addEventListener('click', () => {
+            if (!isPaused) {
+                elementsToPause.forEach(el => el.style.animationPlayState = 'paused');
+                pauseIcon.innerHTML = '<div style="clip-path: polygon(0 0, 100% 50%, 0 100%); width: 12px; height: 12px;"></div>';
+            } else {
+                elementsToPause.forEach(el => el.style.animationPlayState = 'running');
+                pauseIcon.innerHTML = '<div></div>';
+            }
+            isPaused = !isPaused;
+        });
+    </script>
+</body>
+</html>
